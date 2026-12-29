@@ -6,10 +6,13 @@ A robot that solves a Rubik's cube with six stepper motors, one per face. A desk
 
 ## Demo
 
-[![Demo: scramble and solve](media/demo.gif)](media/demo.mp4)
 
-This solve took 2.50 s, the best so far is 1.36 s. Click the preview to open the video.
 
+https://github.com/user-attachments/assets/187c5c9d-0c50-4af1-9c5d-a37cc9aec67e
+
+
+
+Best solve so far (on 5 motors): 2.50s
 ## Contents
 
 | Folder | Contents |
