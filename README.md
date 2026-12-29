@@ -60,7 +60,7 @@ The robot runs fastest at **400–600 RPM** with an acceleration of about **120 
 
 | Finished robot | CAD model (Fusion 360) |
 |:---:|:---:|
-| ![The finished robot](media/cover%202.jpg) | ![CAD model in Fusion 360](media/cad.png) |
+| <img src="media/cover%202.jpg" alt="The finished robot" width="400"> | <img src="media/cad.png" alt="CAD model in Fusion 360" width="400"> |
 
 ## The app
 
