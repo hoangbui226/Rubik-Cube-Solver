@@ -99,7 +99,7 @@ The first run creates the solver tables, which takes a while. `build.bat` then b
 | U5 | D (bottom) | GP15 | GP14 |
 | U6 | U (top) | GP26 | GP27 |
 
-EN is shared by all six drivers on GP0.
+EN is shared by all six drivers on GP0, through one 10 kΩ resistor. Every STEP and DIR line has its own 10 kΩ.
 
 ### Power
 ![12V supply](media/power.png)
