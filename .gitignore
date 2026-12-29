@@ -13,3 +13,5 @@ app/twophase/
 fp-info-cache
 # Unedited demo video, shows private data
 media/demo_original.mp4
+# Office lock files
+~$*
