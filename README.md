@@ -16,12 +16,9 @@ Best solve so far (on 5 motors): 2.50s
 
 ## CAD model and real robot
 
-<p>
-<img src="media/cad.png" alt="CAD model in Fusion 360" width="57%">
-<img src="media/cover%202.jpg" alt="The finished robot" width="41%">
-</p>
-
-Left: the design in Fusion 360. Right: the finished robot.
+| Finished robot | CAD model (Fusion 360) |
+|:---:|:---:|
+| ![The finished robot](media/cover%202.jpg) | ![CAD model in Fusion 360](media/cad.png) |
 
 ## Contents
 
