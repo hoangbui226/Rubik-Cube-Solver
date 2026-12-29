@@ -57,23 +57,9 @@ Moves use the usual cube notation: `R` is 90° clockwise, `R'` is 90° counter-c
 
 ### Solving algorithm
 
-The app uses **Kociemba's two-phase algorithm**, from the Python package [RubikTwoPhase](https://github.com/hkociemba/RubiksCube-TwophaseSolver) by Herbert Kociemba. A cube has about 4.3 × 10¹⁹ possible states, far too many to search directly, so the algorithm splits the job into two smaller ones.
+The app uses **Kociemba's two-phase algorithm** ([RubikTwoPhase](https://github.com/hkociemba/RubiksCube-TwophaseSolver)). A Rubik's cube has more than 43 quintillion (4.3 × 10¹⁹) combinations, yet every one of them can be solved in **20 moves or fewer**. The algorithm usually finds such a solution in less than a second.
 
-**1. From colors to pieces.** The cube is stored as 54 stickers. The solver turns them into 8 corners and 12 edges, each with a position and an orientation. This also finds cubes that cannot exist, for example with one flipped edge or one twisted corner.
-
-**2. Phase 1: make the cube simpler.** All 18 moves are allowed. The goal is not a solved cube yet, only one where:
-- every corner and every edge has the right orientation,
-- the four edges of the middle layer are in the middle layer, in any order.
-
-Only three numbers describe this: corner orientation (2187 values), edge orientation (2048) and the places of the middle edges (495). That makes about 2.2 billion states.
-
-**3. Phase 2: finish it.** From here only `U`, `D` in any amount and `R2`, `L2`, `F2`, `B2` are allowed. These moves never break what phase 1 has done, so only the order of the pieces is left to solve, about 19.5 billion states.
-
-**How the search stays fast.** In both phases the solver tries sequences of growing length (IDA*). Tables made in advance tell it the minimum number of moves still needed from a state, so it drops a path as soon as it cannot finish in time. These are the tables that the first run creates.
-
-**Why the solutions are short.** The first solution found is not the best one. The solver keeps trying longer phase 1 paths that give a shorter phase 2, from three directions of the cube and also for the inverse cube. It stops at 20 moves or fewer, or returns the best solution it has after 3 seconds. Every cube can be solved in at most 20 moves.
-
-**With a motor turned off** ([limited.py](app/limited.py)), the app runs its own version of the search that never uses that face. Five faces can still solve every cube, but the solutions are longer, usually 22 to 24 moves.
+With one motor turned off, the cube can still be solved, but it takes a few more moves, usually 22 to 24.
 
 ### Speed
 
