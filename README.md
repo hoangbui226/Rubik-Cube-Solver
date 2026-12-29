@@ -93,6 +93,24 @@ Every command to the board and its reply, with the time. `M F2 B' 600 115` turns
 
 ![Log page during a solve](media/app_debug.png)
 
+## Run the app
+
+**Windows:** download [RubikSolver.exe](https://github.com/hoangbui226/Rubik-Cube-Solver/releases/latest/download/RubikSolver.exe) (145 MB) and open it. Nothing to install.
+
+The file is not signed, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
+
+Scrambling and solving need the robot connected. Plug in the board and press **Connect** in Settings.
+
+### From source
+
+```
+cd app
+pip install -r requirements.txt
+python main.py
+```
+
+The first run creates the solver tables, which takes a while. `build.bat` then builds a single `RubikSolver.exe`.
+
 ## Bill of materials
 
 | Part | Qty | Price |
@@ -112,24 +130,6 @@ Every command to the board and its reply, with the time. `M F2 B' 600 115` turns
 | **Total** | | **~€99** |
 
 Cad price (3d printing) and additional tools (voltage supply, screwdrivers,...) are not included. Spreadsheet: [BOM.xlsx](BOM.xlsx)
-
-## Run the app
-
-**Windows:** download [RubikSolver.exe](https://github.com/hoangbui226/Rubik-Cube-Solver/releases/latest/download/RubikSolver.exe) (145 MB) and open it. Nothing to install.
-
-The file is not signed, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
-
-Scrambling and solving need the robot connected. Plug in the board and press **Connect** in Settings.
-
-### From source
-
-```
-cd app
-pip install -r requirements.txt
-python main.py
-```
-
-The first run creates the solver tables, which takes a while. `build.bat` then builds a single `RubikSolver.exe`.
 
 ## Wiring
 
