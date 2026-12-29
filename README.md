@@ -68,7 +68,7 @@ Every command to the board and its reply, with the time. `M F2 B' 600 115` turns
 | Rubik's cube | 1 | ~€8.00 |
 | **Total** | | **~€99** |
 
-Prices are for the full quantity. `~` marks an estimate. The 12 V bench supply and the tools are not included. Spreadsheet: [BOM.xlsx](BOM.xlsx)
+Cad price (3d printing) and additional tools (voltage supply, screwdrivers,...) are not included. Spreadsheet: [BOM.xlsx](BOM.xlsx)
 
 ## Run the app
 
