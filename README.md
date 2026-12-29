@@ -72,6 +72,14 @@ Prices are for the full quantity. `~` marks an estimate. The 12 V bench supply a
 
 ## Run the app
 
+**Windows:** download [RubikSolver.exe](https://github.com/hoangbui226/Rubik-Cube-Solver/releases/latest/download/RubikSolver.exe) (145 MB) and open it. Nothing to install.
+
+The file is not signed, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
+
+Scrambling and solving need the robot connected. Plug in the board and press **Connect** in Settings.
+
+### From source
+
 ```
 cd app
 pip install -r requirements.txt
