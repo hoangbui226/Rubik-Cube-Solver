@@ -14,21 +14,53 @@ https://github.com/user-attachments/assets/187c5c9d-0c50-4af1-9c5d-a37cc9aec67e
 
 Best solve so far (on 5 motors): 2.50s
 
+## How it works
+
+```mermaid
+flowchart LR
+    APP["Desktop app<br/>find the solution<br/>keep the cube state"]
+
+    subgraph MCU["RP2040 Zero"]
+        direction TB
+        PARSE["Read and check<br/>the command"]
+        RAMP["Step pulses with<br/>speed ramp"]
+        PARSE --> RAMP
+    end
+
+    DRV["6 × TMC2209"]
+    MOT["6 × NEMA 17"]
+    CUBE(["Cube"])
+
+    APP -- "USB serial<br/>M R2 600 120" --> PARSE
+    RAMP -- "OK 127" --> APP
+    RAMP -- "STEP / DIR" --> DRV --> MOT --> CUBE
+```
+
+1. **Solution** ([solver.py](app/solver.py)): the app knows the colors of the cube and finds a short solution with Kociemba's two-phase algorithm. If a motor is turned off, it looks for a solution without that face.
+2. **One command per step** ([robot.py](app/robot.py)): the app sends one line of text over USB serial, then waits for the reply before it sends the next one. Two opposite faces in a row, such as `U` and `D2`, go in one command and turn at the same time.
+3. **Check** ([firmware.ino](firmware/firmware.ino)): the board rejects unknown moves, motors that are off, and two neighboring faces at once, because they would jam.
+4. **Turn** ([stepper.cpp](firmware/stepper.cpp)): one motor revolution is 6400 steps, so a 90° turn is 1600. The firmware sets DIR, then sends STEP pulses that speed up to the middle of the turn and slow down again. When two faces turn together, both finish at the same moment.
+5. **Reply**: the board answers `OK` with the time in milliseconds. Only then does the app count the move as done, so the cube on the screen follows the board. After an `ERR`, or no reply within 10 s, the app stops.
+
+| Command | Meaning | Reply |
+|---|---|---|
+| `M R2 600 120` | Turn the right face 180° at up to 600 RPM, 120 rev/s² | `OK 127` |
+| `M U D2 600 120` | Turn two opposite faces at the same time | `OK 127` |
+| `E BRFLD` | Only these faces may turn (here the top motor is off) | `OK 0` |
+
+Moves use the usual cube notation: `R` is 90° clockwise, `R'` is 90° counter-clockwise, `R2` is 180°.
+
+The motors have no position sensor. `OK` means that all step pulses were sent, so the app cannot see a motor that slips.
+
+### Speed
+
+The robot runs fastest at **400–600 RPM** with an acceleration of about **120 rev/s²**. Acceleration matters most, because the turns are so short: a 90° turn only reaches about 330 RPM before it has to slow down, and a 180° turn about 465 RPM. A 90° turn takes about 90 ms and a 180° turn about 130 ms.
+
 ## CAD model and real robot
 
 | Finished robot | CAD model (Fusion 360) |
 |:---:|:---:|
 | ![The finished robot](media/cover%202.jpg) | ![CAD model in Fusion 360](media/cad.png) |
-
-## Contents
-
-| Folder | Contents |
-|---|---|
-| `app` | Desktop app (Python, PySide6) |
-| `firmware` | Arduino sketch for the Waveshare RP2040 Zero |
-| `cad` | Fusion 360 and STEP files |
-| `PCB` | KiCad schematic of the wiring |
-| `media` | Images and demo video |
 
 ## The app
 
@@ -115,3 +147,14 @@ EN is shared by all six drivers on GP0, through one 10 kΩ resistor. Every STEP 
 ![12V supply](media/power.png)
 
 Full schematic: [PDF](PCB/rubik_solver_rp2040/rubik_solver_rp2040.pdf)
+
+## Repository layout
+
+```
+app/        desktop app (Python, PySide6), main.py starts it, build.bat builds the exe
+firmware/   Arduino sketch for the RP2040 Zero, pins in board.h
+cad/        Fusion 360 design and STEP files
+PCB/        KiCad schematic of the wiring
+media/      photos, screenshots and video
+BOM.xlsx    parts list
+```
