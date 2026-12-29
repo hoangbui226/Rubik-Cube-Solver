@@ -1,6 +1,16 @@
 # Rubik Cube Solver
 
+![The robot](media/cover.jpg)
+
 A robot that solves a Rubik's cube with six stepper motors, one per face. A desktop app finds the solution and sends the moves over USB to an RP2040 Zero, which drives six TMC2209 modules.
+
+## Demo
+
+[![Demo: scramble and solve](media/demo.gif)](media/demo.mp4)
+
+This solve took 2.50 s, the best so far is 1.36 s. Click the preview to open the video.
+
+## Contents
 
 | Folder | Contents |
 |---|---|
@@ -8,7 +18,7 @@ A robot that solves a Rubik's cube with six stepper motors, one per face. A desk
 | `firmware` | Arduino sketch for the Waveshare RP2040 Zero |
 | `cad` | Fusion 360 and STEP files |
 | `PCB` | KiCad schematic of the wiring |
-| `media` | Images |
+| `media` | Images and demo video |
 
 ## Run the app
 
@@ -21,6 +31,8 @@ python main.py
 The first run creates the solver tables, which takes a while. `build.bat` then builds a single `RubikSolver.exe`.
 
 ## Wiring
+
+![Breadboard and Wago connectors](media/wiring.jpg)
 
 ### Controller
 ![RP2040 Zero](media/controller.png)

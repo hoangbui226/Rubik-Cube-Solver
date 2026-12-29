@@ -11,3 +11,5 @@ app/twophase/
 *.kicad_prl
 *.lck
 fp-info-cache
+# Unedited demo video, shows private data
+media/demo_original.mp4
