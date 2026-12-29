@@ -52,23 +52,23 @@ Every command to the board and its reply, with the time. `M F2 B' 600 115` turns
 
 ## Bill of materials
 
-| Part | Qty | Price (€) |
+| Part | Qty | Price |
 |---|---|---|
-| Waveshare RP2040 Zero | 1 | 4.00 |
-| NEMA 17 stepper motor | 6 | 38.00 |
-| TMC2209 driver module | 6 | 23.00 |
-| Electrolytic capacitor 100 µF 25 V | 6 | ~1.50 |
-| Ceramic capacitor 100 nF | 6 | ~0.50 |
-| Resistor 10 kΩ | 13 | ~0.50 |
-| Schottky diode 1N5819 | 1 | ~0.20 |
-| Wago 221-415 connector | 4 | ~3.00 |
-| Screws, nuts, standoffs | 1 set | ~6.00 |
-| Breadboards and jumper wires | 1 set | ~8.00 |
-| PLA filament for the printed parts | 1 set | ~6.00 |
-| Rubik's cube | 1 | ~8.00 |
-| **Total** | | **~99** |
+| Waveshare RP2040 Zero | 1 | €4.00 |
+| NEMA 17 stepper motor | 6 | €38.00 |
+| TMC2209 driver module | 6 | €23.00 |
+| Electrolytic capacitor 100 µF 25 V | 6 | ~€1.50 |
+| Ceramic capacitor 100 nF | 6 | ~€0.50 |
+| Resistor 10 kΩ | 13 | ~€0.50 |
+| Schottky diode 1N5819 | 1 | ~€0.20 |
+| Wago 221-415 connector | 4 | ~€3.00 |
+| Screws, nuts, standoffs | 1 set | ~€6.00 |
+| Breadboards and jumper wires | 1 set | ~€8.00 |
+| PLA filament for the printed parts | 1 set | ~€6.00 |
+| Rubik's cube | 1 | ~€8.00 |
+| **Total** | | **~€99** |
 
-Prices are for the full quantity. `~` marks an estimate. The 12 V bench supply and the tools are not included.
+Prices are for the full quantity. `~` marks an estimate. The 12 V bench supply and the tools are not included. Spreadsheet: [BOM.xlsx](BOM.xlsx)
 
 ## Run the app
 
