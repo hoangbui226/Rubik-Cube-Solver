@@ -14,6 +14,15 @@ https://github.com/user-attachments/assets/187c5c9d-0c50-4af1-9c5d-a37cc9aec67e
 
 Best solve so far (on 5 motors): 2.50s
 
+## CAD model and real robot
+
+<p>
+<img src="media/cad.png" alt="CAD model in Fusion 360" width="57%">
+<img src="media/cover%202.jpg" alt="The finished robot" width="41%">
+</p>
+
+Left: the design in Fusion 360. Right: the finished robot.
+
 ## Contents
 
 | Folder | Contents |
@@ -45,10 +54,6 @@ Choose the port, speed and acceleration, test each motor, or turn a motor off. T
 Every command to the board and its reply, with the time. `M F2 B' 600 115` turns two opposite faces at once at up to 600 RPM and 115 rev/s². `OK 127` means the turn took 127 ms.
 
 ![Log page during a solve](media/app_debug.png)
-
-## Mechanical design
-
-![CAD model in Fusion 360](media/cad.png)
 
 ## Bill of materials
 
