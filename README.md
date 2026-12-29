@@ -4,6 +4,12 @@
 
 A robot that solves a Rubik's cube with six stepper motors, one per face. A desktop app finds the solution and sends the moves over USB to an RP2040 Zero, which drives six TMC2209 modules.
 
+## CAD model and real robot
+
+| Finished robot | CAD model (Fusion 360) |
+|:---:|:---:|
+| <img src="media/cover%202.jpg" alt="The finished robot" width="400"> | <img src="media/cad.png" alt="CAD model in Fusion 360" width="400"> |
+
 ## Demo
 
 
@@ -64,12 +70,6 @@ With one motor turned off, the cube can still be solved, but it takes a few more
 ### Speed
 
 The robot runs fastest at **400–600 RPM** with an acceleration of about **120 rev/s²**. Acceleration matters most, because the turns are so short: a 90° turn only reaches about 330 RPM before it has to slow down, and a 180° turn about 465 RPM. A 90° turn takes about 90 ms and a 180° turn about 130 ms.
-
-## CAD model and real robot
-
-| Finished robot | CAD model (Fusion 360) |
-|:---:|:---:|
-| <img src="media/cover%202.jpg" alt="The finished robot" width="400"> | <img src="media/cad.png" alt="CAD model in Fusion 360" width="400"> |
 
 ## The app
 
