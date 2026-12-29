@@ -24,6 +24,32 @@ Best solve so far (on 5 motors): 2.50s
 | `PCB` | KiCad schematic of the wiring |
 | `media` | Images and demo video |
 
+## The app
+
+### Solver
+Scramble or solve the cube and watch it turn. The 3D view follows the robot move by move, as the cube alone or as the whole machine.
+
+![Solver page with the machine view](media/app_main.png)
+
+### Scan
+Enter the colors by clicking the stickers, or with a camera. Only colors that are still possible are offered.
+
+![Scan page, choosing a sticker color](media/app_color_set.png)
+
+### Settings
+Choose the port, speed and acceleration, test each motor, or turn a motor off. The app then looks for a solution without that face.
+
+![Settings page with the six motors](media/app_setting.png)
+
+### Log
+Every command to the board and its reply, with the time. `M F2 B' 600 115` turns two opposite faces at once at up to 600 RPM and 115 rev/s². `OK 127` means the turn took 127 ms.
+
+![Log page during a solve](media/app_debug.png)
+
+## Mechanical design
+
+![CAD model in Fusion 360](media/cad.png)
+
 ## Run the app
 
 ```
