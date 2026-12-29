@@ -13,6 +13,7 @@ https://github.com/user-attachments/assets/187c5c9d-0c50-4af1-9c5d-a37cc9aec67e
 
 
 Best solve so far (on 5 motors): 2.50s
+
 ## Contents
 
 | Folder | Contents |
@@ -57,4 +58,4 @@ EN is shared by all six drivers on GP0.
 ### Power
 ![12V supply](media/power.png)
 
-Full schematic: [PDF](PCB/rubik_solver_rp2040/rubik_solver_rp2040.pdf) · [SVG](media/rubik_solver_rp2040.svg)
+Full schematic: [PDF](PCB/rubik_solver_rp2040/rubik_solver_rp2040.pdf)
