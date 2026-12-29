@@ -1,0 +1,13 @@
+# Built app (over the GitHub 100 MB limit)
+*.exe
+app/build/
+app/dist/
+*.spec
+__pycache__/
+# Solver tables, created on the first run of the app
+app/twophase/
+# KiCad local files
+*-backups/
+*.kicad_prl
+*.lck
+fp-info-cache
