@@ -71,6 +71,9 @@ With one motor turned off, the cube can still be solved, but it takes a few more
 
 The robot runs fastest at **400–600 RPM** with an acceleration of about **120 rev/s²**. Acceleration matters most, because the turns are so short: a 90° turn only reaches about 330 RPM before it has to slow down, and a 180° turn about 465 RPM. A 90° turn takes about 90 ms and a 180° turn about 130 ms.
 
+> [!TIP]
+> The robot works best with a speed of **400–600 RPM** and an acceleration of **110 rev/s² or less**.
+
 ## The app
 
 ### Solver
