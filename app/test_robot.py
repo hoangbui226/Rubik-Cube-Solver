@@ -16,6 +16,7 @@ import main  # noqa: E402
 from clock import SolveClock, show_time  # noqa: E402
 import infer  # noqa: E402
 from editor import EMPTY  # noqa: E402
+from history import LIMIT, History, HistoryDialog, describe  # noqa: E402
 from robot import RobotPage  # noqa: E402
 from view3d import corner, turn_progress  # noqa: E402
 
@@ -185,6 +186,40 @@ with tempfile.TemporaryDirectory() as d:
     assert not w.status.isHidden() and "Connect" in w.status.text()
     page.port = port
     main.run, main.solver.solve = real_run, real_solve
+
+    # history: every scramble and solve with its result, kept after a restart; any step can be restored
+    count, start = len(w.history.runs), board.cube
+    w._start(["U"], "MOVE")
+    board.answer(page)
+    assert len(w.history.runs) == count  # a single key move is not kept
+    start = board.cube
+    w._start(["U", "D2", "R", "F"], "SOLUTION", timed=True)
+    assert "not finished" in describe(History(settings()).runs[0])  # there even if the app dies now
+    board.answer(page)
+    page.stop()
+    board.answer(page)
+    run = History(settings()).runs[0]
+    assert run["start"] == start and run["moves"] == ["U", "D2", "R", "F"] and "stopped after 3 of 4" in describe(run)
+    dlg = HistoryDialog(w.history.runs, w.editor.faces)
+    assert dlg.state == dlg.cube.state == board.cube and dlg.use_btn.isEnabled()  # opens at the last confirmed step
+    steps = dlg.tree.topLevelItem(0)
+    assert steps.childCount() == 5 and "not confirmed" in steps.child(4).text(0) and "not" not in steps.child(3).text(0)
+    dlg.tree.setCurrentItem(steps.child(0))
+    assert dlg.state == start
+    dlg.tree.setCurrentItem(steps.child(2))
+    assert dlg.state == cube.apply_all(start, ["U", "D2"])
+    count, page.synced = len(board.sent), False
+    w._use_cube(dlg.state)
+    assert w.view.state == page.view.state == dlg.state and page.synced and len(board.sent) == count  # nothing turns
+    board.cube = dlg.state
+    w._start(["R"], "MOVE")  # and it goes on from there
+    board.answer(page)
+    check()
+    dlg = HistoryDialog([], w.editor.faces)
+    assert not dlg.use_btn.isEnabled()
+    for _ in range(LIMIT + 5):
+        w.history.add("Solve", start, ["R"])
+    assert len(History(settings()).runs) == LIMIT
 
     # solve clock: only complete, long enough solves count, the fastest is kept
     def timed_solve(n, seconds, fail=False):

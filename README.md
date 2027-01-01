@@ -18,7 +18,7 @@ https://github.com/user-attachments/assets/187c5c9d-0c50-4af1-9c5d-a37cc9aec67e
 
 
 
-Best solve so far (on 5 motors): 2.50s
+With 5 motors: average solve **2.9 s**, best solve **2.5 s**.
 
 ## How it works
 
@@ -75,6 +75,8 @@ The robot runs fastest at **400–600 RPM** with an acceleration of about **120 
 
 ### Solver
 Scramble or solve the cube and watch it turn. The 3D view follows the robot move by move, as the cube alone or as the whole machine.
+
+The history button keeps the last 100 scrambles and solves step by step. If a motor jams, fix it, pick the step where the 3D cube looks like the real one, and solve from there. No need to enter the colors again.
 
 ![Solver page with the machine view](media/app_main.png)
 

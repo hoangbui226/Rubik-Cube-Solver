@@ -31,6 +31,12 @@ QLabel#moves { font-size: 15px; font-weight: 600; }
 QLabel#video { background: #0b0c10; border-radius: 12px; }
 QPlainTextEdit#log { background: $side; border: 1px solid $border; border-radius: 14px; padding: 12px;
                      font-family: Consolas; font-size: 13px; selection-background-color: $accent; }
+QTreeWidget { background: $side; border: 1px solid $border; border-radius: 14px; padding: 8px; outline: none;
+              show-decoration-selected: 0; }
+QTreeWidget::item { padding: 6px; border-radius: 8px; }
+QTreeWidget::branch { background: $side; }
+QTreeWidget::item:hover { background: $hover; }
+QTreeWidget::item:selected { background: $accent_soft; color: $text; }
 QFrame#card { background: $side; border: 1px solid $border; border-radius: 14px; }
 QSpinBox, QComboBox { background: $btn; border: 1px solid $border; border-radius: 10px; padding: 8px 12px; }
 QSpinBox::up-button, QSpinBox::down-button { width: 0; border: none; }
@@ -78,6 +84,7 @@ ICONS = {
     "half": '<path d="M3.8 11a8.3 8.3 0 0 1 14.6-4.4L20.5 9M20.5 4v5h-5M20.2 13a8.3 8.3 0 0 1-14.6 4.4L3.5 15M3.5 20v-5h5"/>',
     "power": '<path d="M12 3v9M6.8 6.6a8 8 0 1 0 10.4 0"/>',
     "stop": '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+    "history": '<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5M12 7.5V12l3.2 2"/>',
     "up": '<path stroke-width="2.6" d="M3 17l9-9 9 9"/>',
     "down": '<path stroke-width="2.6" d="M3 7l9 9 9-9"/>',
     "left": '<path stroke-width="2.6" d="M17 3l-9 9 9 9"/>',

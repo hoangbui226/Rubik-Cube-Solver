@@ -16,6 +16,7 @@ import theme
 from applog import LogPage, log
 from clock import MIN_MOVES, FinishOverlay, SolveClock, show_time
 from editor import CubeEditor
+from history import History, HistoryDialog
 from robot import FACE, MOTORS, RobotPage, robot_view
 from theme import T, IconButton, nav_icon
 from view3d import ViewControls
@@ -42,6 +43,7 @@ class Main(QMainWindow):
         self.plan_next = False  # a scramble is on the robot: show how to solve it when it ends
         self.running = False  # a scramble, solution or key move from this page is on the robot
         self.settings = QSettings("RubikSolver", "RubikSolver")
+        self.history, self.record = History(self.settings), None  # record: the history entry of the run on the robot
         self.bridge = Bridge()
         self.bridge.loaded.connect(self._on_loaded)
         self.bridge.solved.connect(self._on_solved)
@@ -61,6 +63,7 @@ class Main(QMainWindow):
         self.scramble_btn = IconButton("shuffle", "Scramble", clicked=self.scramble)
         self.solve_btn = IconButton("play", "Solve", primary=True, clicked=self.solve)
         self.stop_btn = IconButton("stop", "Stop after this move", clicked=lambda: self.robot.stop())
+        self.history_btn = IconButton("history", "History: go back to any step", clicked=self.show_history)
         over = QVBoxLayout(self.view)
         over.setContentsMargins(24, 22, 24, 14)
         over.setSpacing(8)
@@ -86,7 +89,7 @@ class Main(QMainWindow):
         buttons = QHBoxLayout()
         buttons.setSpacing(18)
         buttons.addStretch(1)
-        for b in (self.scramble_btn, self.solve_btn, self.stop_btn):
+        for b in (self.scramble_btn, self.solve_btn, self.stop_btn, self.history_btn):
             buttons.addWidget(b)
         buttons.addStretch(1)
         over.addSpacing(6)
@@ -124,6 +127,7 @@ class Main(QMainWindow):
         self.show_machine(bool(int(self.settings.value("view/machine", 0))))
         self.robot.turnStarted.connect(self._on_turn_started)
         self.robot.turnEnded.connect(self.view.end_turn)
+        self.robot.turnEnded.connect(self._on_turn_ended)
         self.robot.sequenceEnded.connect(self._on_sequence_ended)
         self.pages.addWidget(self.robot)
         self.pages.addWidget(LogPage())
@@ -234,6 +238,11 @@ class Main(QMainWindow):
         self._start(moves, "SCRAMBLE")
         self.plan_next = self.running
 
+    def show_history(self):
+        dlg = HistoryDialog(self.history.runs, self.editor.faces, self)
+        if dlg.exec():
+            self._use_cube(dlg.state)
+
     def solve(self):
         if self.robot.busy or not self.ready or self.solving or not self._can_move():
             return
@@ -326,6 +335,8 @@ class Main(QMainWindow):
             self.clock.reset()
             self._say(error, "error")
         self.running = self.robot.busy
+        if self.running and title != "MOVE":
+            self.record = self.history.add("Solve" if timed else "Scramble", self.view.state, moves)
         self._update_ui()
 
     def _on_turn_started(self, move, rpm, accel):
@@ -335,10 +346,18 @@ class Main(QMainWindow):
         self._highlight(self.hl + self.hl_count, len(move.split()))
         self._update_ui()
 
+    def _on_turn_ended(self, done):
+        if self.record and done:
+            self.record["done"] += self.hl_count
+
     def _on_sequence_ended(self, reason):
         timed = self.clock.started is not None
         if timed:
             self.clock.stop()
+        if self.record:
+            self.record.update(ended=True, seconds=self.clock.seconds if timed and not reason else None)
+            self.history.save()
+            self.record = None
         if reason:
             self._say(reason, "info" if reason.startswith("Stopped") else "error")
         elif self.running and len(self.moves) > 1:
@@ -388,6 +407,7 @@ class Main(QMainWindow):
         idle = not self.robot.busy and not self.solving
         self.scramble_btn.setEnabled(idle and self.ready)
         self.solve_btn.setEnabled(idle and self.ready)
+        self.history_btn.setEnabled(idle and self.ready)
         self.stop_btn.setEnabled(self.running and bool(self.robot.queue))
 
 
